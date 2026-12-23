@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAI — Investor Pitch Deck</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: rgba(15,23,42,0.9); border-bottom: 1px solid #1e293b; }
+    .brand { font-weight: 800; font-size: 1.25rem; color: #38bdf8; display: flex; align-items: center; gap: 0.5rem; }
+    .controls { display: flex; align-items: center; gap: 1rem; }
+    .btn { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn:hover { background: #0284c7; border-color: #0284c7; }
+    .slide-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .slide { display: none; width: 100%; max-width: 1050px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; border-radius: 20px; padding: 3rem; box-shadow: 0 25px 50px rgba(0,0,0,0.5); animation: fadeIn 0.3s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .tag { display: inline-block; background: rgba(14,165,233,0.15); color: #38bdf8; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
+    h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
+    p.lead { font-size: 1.15rem; color: #94a3b8; margin-bottom: 2rem; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; }
+    .card h3 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
+    .stat { font-size: 2.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem; }
+    .progress { height: 4px; background: #1e293b; width: 100%; }
+    .progress-bar { height: 100%; background: #0ea5e9; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🩺 PulseAI — Investor Pitch Deck</div>
+    <div class="controls">
+      <span id="slideCounter" style="color:#94a3b8;font-size:0.9rem;">Slide 1 / 10</span>
+      <button class="btn" onclick="prevSlide()">← Prev</button>
+      <button class="btn" onclick="nextSlide()">Next →</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar" style="width:10%"></div></div>
+
+  <div class="slide-container">
+    <!-- 1. Problem -->
+    <div class="slide active">
+      <span class="tag">01 / The Problem</span>
+      <h1>Healthcare Access is Slow, Fragmented & Expensive</h1>
+      <p class="lead">Patients wait weeks for specialist appointments while clinicians spend 50% of their time on manual documentation and triage.</p>
+      <div class="grid">
+        <div class="card"><div class="stat">18 Days</div><h3>Average Wait Time</h3><p>Patients delay care due to long clinic queues and lack of instant triage.</p></div>
+        <div class="card"><div class="stat">45%</div><h3>Clinician Burnout</h3><p>Doctors lose hours daily to repetitive intake forms and EHR data entry.</p></div>
+        <div class="card"><div class="stat">$4.5T</div><h3>Preventable Waste</h3><p>Late diagnosis and misrouted ER visits cost healthcare systems billions.</p></div>
+      </div>
+    </div>
+
+    <!-- 2. Solution -->
+    <div class="slide">
+      <span class="tag">02 / The Solution</span>
+      <h1>PulseAI: 24/7 AI Health Copilot & Smart Triage</h1>
+      <p class="lead">An intelligent healthcare platform connecting patients to instant AI symptom triage, automated appointment booking, and clinician-ready summaries.</p>
+      <div class="grid">
+        <div class="card"><h3>🤖 Instant AI Triage</h3><p>94% clinical accuracy in symptom assessment and specialty routing in under 60 seconds.</p></div>
+        <div class="card"><h3>📅 Smart Scheduling</h3><p>One-click appointment booking matched with doctor availability and urgency.</p></div>
+        <div class="card"><h3>📋 Auto-SOAP Notes</h3><p>Generates structured clinical summaries for doctors before the patient walks in.</p></div>
+      </div>
+    </div>
+
+    <!-- 3. Product Demo -->
+    <div class="slide">
+      <span class="tag">03 / Product Demo</span>
+      <h1>Seamless Patient-to-Doctor Workflow</h1>
+      <p class="lead">Built for mobile and web with HIPAA-ready architecture and real-time AI assistance.</p>
+      <div class="grid">
+        <div class="card"><h3>Step 1: AI Chat</h3><p>Patient describes symptoms in natural language via the AI Health Assistant.</p></div>
+        <div class="card"><h3>Step 2: Risk Score</h3><p>PulseAI evaluates urgency, suggests self-care or specialist consultation.</p></div>
+        <div class="card"><h3>Step 3: Instant Book</h3><p>Patient books a video or in-clinic slot and receives automated reminders.</p></div>
+      </div>
+    </div>
+
+    <!-- 4. Market Size -->
+    <div class="slide">
+      <span class="tag">04 / Market Size</span>
+      <h1>Massive & Rapidly Growing AI Healthcare Market</h1>
+      <p class="lead">AI in healthcare is projected to grow at 38% CAGR, driven by telehealth adoption and hospital automation.</p>
+      <div class="grid">
+        <div class="card"><div class="stat">$188B</div><h3>TAM (Global)</h3><p>Total Addressable Market for AI-powered digital health & diagnostics by 2030.</p></div>
+        <div class="card"><div class="stat">$42B</div><h3>SAM (Telehealth & Triage)</h3><p>Serviceable Addressable Market across outpatient clinics & digital-first providers.</p></div>
+        <div class="card"><div class="stat">$1.2B</div><h3>SOM (5-Year Target)</h3><p>Targeting 5,000+ clinics and 10M+ active patients across India & US.</p></div>
+      </div>
+    </div>
+
+    <!-- 5. Business Model -->
+    <div class="slide">
+      <span class="tag">05 / Business Model</span>
+      <h1>Dual B2B SaaS + B2C Consultation Revenue</h1>
+      <p class="lead">Predictable recurring revenue from clinics paired with high-margin transaction fees.</p>
+      <div class="grid">
+        <div class="card"><h3>🏥 B2B Clinic SaaS</h3><p>$299/month per clinic for AI triage, smart scheduling, and automated EHR notes.</p></div>
+        <div class="card"><h3>🩺 Consultation Fee</h3><p>15% platform fee on tele-consultations and specialist bookings.</p></div>
+        <div class="card"><h3>🛡️ Enterprise API</h3><p>Custom licensing for hospital chains and health insurance providers.</p></div>
+      </div>
+    </div>
+
+    <!-- 6. Competitive Advantage -->
+    <div class="slide">
+      <span class="tag">06 / Competitive Advantage</span>
+      <h1>Why PulseAI Wins</h1>
+      <p class="lead">Unlike generic chatbots, PulseAI is clinically fine-tuned and deeply integrated with booking workflows.</p>
+      <div class="grid">
+        <div class="card"><h3>⚡ End-to-End Loop</h3><p>Triage + Booking + Doctor Summary in one unified platform.</p></div>
+        <div class="card"><h3>🔒 Privacy-First</h3><p>End-to-end encrypted patient data with HIPAA & DPDP compliance.</p></div>
+        <div class="card"><h3>🌍 Multilingual AI</h3><p>Supports English, Hindi, and regional languages for mass adoption.</p></div>
+      </div>
+    </div>
+
+    <!-- 7. Go To Market Strategy -->
+    <div class="slide">
+      <span class="tag">07 / Go-To-Market Strategy</span>
+      <h1>Land & Expand Across Clinics and Consumers</h1>
+      <p class="lead">Phased rollout targeting high-volume outpatient clinics first, then direct-to-consumer growth.</p>
+      <div class="grid">
+        <div class="card"><h3>Phase 1 (Months 1–6)</h3><p>Onboard 50+ partner clinics via direct B2B sales and free 30-day pilots.</p></div>
+        <div class="card"><h3>Phase 2 (Months 6–12)</h3><p>Launch SEO health blog, AI symptom checker, and referral loops for patients.</p></div>
+        <div class="card"><h3>Phase 3 (Year 2+)</h3><p>Partner with corporate wellness programs and insurance networks.</p></div>
+      </div>
+    </div>
+
+    <!-- 8. Financial Projection -->
+    <div class="slide">
+      <span class="tag">08 / Financial Projections</span>
+      <h1>Path to $12M ARR in 36 Months</h1>
+      <p class="lead">Strong unit economics with 78% gross margins and < 4 month CAC payback.</p>
+      <div class="grid">
+        <div class="card"><div class="stat">$450K</div><h3>Year 1 ARR</h3><p>120 clinics onboarded + 25,000 monthly active patients.</p></div>
+        <div class="card"><div class="stat">$3.2M</div><h3>Year 2 ARR</h3><p>750 clinics + 200,000 monthly active patients.</p></div>
+        <div class="card"><div class="stat">$12.5M</div><h3>Year 3 ARR</h3><p>2,800+ clinics & enterprise hospital contracts.</p></div>
+      </div>
+    </div>
+
+    <!-- 9. Team -->
+    <div class="slide">
+      <span class="tag">09 / Founding Team</span>
+      <h1>Experienced Builders in AI & Healthcare</h1>
+      <p class="lead">Combining deep machine learning expertise with clinical operations.</p>
+      <div class="grid">
+        <div class="card"><h3>Mantu Mehta — CEO</h3><p>Full-stack architect & product builder scaling AI-powered web platforms.</p></div>
+        <div class="card"><h3>Dr. Ananya Rao — CMO</h3><p>10+ years clinical experience in internal medicine & digital triage.</p></div>
+        <div class="card"><h3>Rohan Verma — CTO</h3><p>Ex-ML Lead specializing in medical NLP and HIPAA-compliant cloud systems.</p></div>
+      </div>
+    </div>
+
+    <!-- 10. Funding Ask -->
+    <div class="slide">
+      <span class="tag">10 / Funding Ask</span>
+      <h1>Raising $1.5M Seed Round</h1>
+      <p class="lead">18-month runway to scale clinical partnerships, AI accuracy, and engineering.</p>
+      <div class="grid">
+        <div class="card"><div class="stat">45%</div><h3>Product & AI R&D</h3><p>Model fine-tuning, EHR integrations, and mobile apps.</p></div>
+        <div class="card"><div class="stat">35%</div><h3>Growth & Sales</h3><p>B2B clinic acquisition and patient marketing.</p></div>
+        <div class="card"><div class="stat">20%</div><h3>Compliance & Ops</h3><p>HIPAA/SOC2 certification and clinical advisory.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    function showSlide(i) {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      document.getElementById('slideCounter').textContent = `Slide ${i + 1} / ${slides.length}`;
+      document.getElementById('progressBar').style.width = `${((i + 1) / slides.length) * 100}%`;
+    }
+    function nextSlide() { current = (current + 1) % slides.length; showSlide(current); }
+    function prevSlide() { current = (current - 1 + slides.length) % slides.length; showSlide(current); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>

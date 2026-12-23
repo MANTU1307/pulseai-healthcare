@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAI — Modern AI Healthcare Startup</title>
+  <style>
+    :root { --primary: #0284c7; --primary-dark: #0369a1; --teal: #0d9488; --bg: #f8fafc; --dark: #0f172a; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.6; }
+
+    /* Navbar */
+    header { background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+    nav { display: flex; gap: 1.25rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.92rem; }
+    nav a:hover { color: var(--primary); }
+    .btn { background: var(--primary); color: #fff; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    /* Sections */
+    section { padding: 4.5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 2.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+
+    /* Hero */
+    .hero { max-width: 100%; background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 5rem 1.5rem; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { color: #cbd5e1; font-size: 1.1rem; margin-bottom: 1.75rem; }
+    .hero img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+    /* AI Assistant */
+    .chat-box { max-width: 750px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+    .chat-messages { height: 260px; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; background: #f8fafc; }
+    .msg { padding: 0.75rem 1rem; border-radius: 12px; max-width: 80%; font-size: 0.92rem; }
+    .msg.bot { background: #e0f2fe; color: #0f172a; align-self: flex-start; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+    .chat-input { display: flex; padding: 0.75rem; border-top: 1px solid #e2e8f0; gap: 0.5rem; }
+    .chat-input input { flex: 1; padding: 0.65rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    input, select, textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--dark); }
+
+    /* CTA */
+    .cta-banner { background: linear-gradient(135deg, var(--teal) 0%, var(--primary) 100%); color: #fff; border-radius: 20px; padding: 3rem 2rem; text-align: center; }
+
+    footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 2rem 1.5rem; margin-top: 3rem; }
+    @media (max-width: 768px) { nav { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="logo">🩺 PulseAI</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#assistant">AI Assistant</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+      <a href="pitch-deck.html" class="btn btn-outline">Pitch Deck</a>
+    </nav>
+    <a href="#contact" class="btn">Book Appointment</a>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="hero">
+  <div class="hero-inner">
+    <div>
+      <span style="background:rgba(56,189,248,0.2);color:#38bdf8;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.8rem;font-weight:700;">AI-POWERED HEALTHCARE</span>
+      <h1>Smarter Care, Instant Diagnosis & Seamless Booking</h1>
+      <p>Experience 24/7 AI symptom triage, instant doctor appointments, and personalized health insights—all in one modern platform.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#assistant" class="btn">Try AI Health Assistant</a>
+        <a href="#contact" class="btn" style="background:#0d9488;">Book a Doctor</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900" alt="Healthcare AI" />
+  </div>
+</div>
+
+<!-- ABOUT US -->
+<section id="about">
+  <h2 class="section-title">About PulseAI</h2>
+  <p class="section-sub">We bridge the gap between patients and doctors using clinically validated AI.</p>
+  <div class="grid">
+    <div class="card"><h3>🎯 Our Mission</h3><p>Make quality healthcare accessible in under 60 seconds with intelligent triage and zero waiting rooms.</p></div>
+    <div class="card"><h3>🏥 50+ Partner Clinics</h3><p>Trusted by leading hospitals and specialists across cardiology, dermatology, and general medicine.</p></div>
+    <div class="card"><h3>🔒 HIPAA & Privacy First</h3><p>End-to-end encrypted health records ensuring your medical data stays 100% private.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2 class="section-title">Our Healthcare Services</h2>
+  <p class="section-sub">Comprehensive digital & clinical care tailored to your needs.</p>
+  <div class="grid">
+    <div class="card"><h3>🤖 AI Symptom Checker</h3><p>Instant preliminary assessment and specialist recommendations powered by medical NLP.</p></div>
+    <div class="card"><h3>📹 Video Consultations</h3><p>Connect with board-certified doctors from the comfort of your home.</p></div>
+    <div class="card"><h3>🧪 Lab Test Booking</h3><p>Home sample collection with AI-explained digital lab reports.</p></div>
+    <div class="card"><h3>💊 Digital Prescriptions</h3><p>Instant e-prescriptions sent directly to your phone and nearby pharmacy.</p></div>
+  </div>
+</section>
+
+<!-- AI HEALTH ASSISTANT -->
+<section id="assistant">
+  <h2 class="section-title">AI Health Assistant</h2>
+  <p class="section-sub">Describe your symptoms below for instant AI triage guidance.</p>
+  <div class="chat-box">
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hi! I'm PulseAI Assistant. Describe your symptoms (e.g., "fever and headache") and I'll guide you.</div>
+    </div>
+    <form class="chat-input" onsubmit="sendChat(event)">
+      <input type="text" id="chatInput" placeholder="Type your symptoms..." required />
+      <button type="submit" class="btn">Ask AI</button>
+    </form>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <h2 class="section-title">What Patients & Doctors Say</h2>
+  <p class="section-sub">Real stories from our growing healthcare community.</p>
+  <div class="grid">
+    <div class="card"><p>"PulseAI's symptom checker routed me to a cardiologist within minutes. Truly life-saving!"</p><strong style="display:block;margin-top:0.75rem;color:var(--primary);">— Priya Sharma, Patient</strong></div>
+    <div class="card"><p>"The automated patient summaries save me 2 hours every day in clinic documentation."</p><strong style="display:block;margin-top:0.75rem;color:var(--primary);">— Dr. Arjun Mehta, MD</strong></div>
+    <div class="card"><p>"Booking lab tests and video consults for my parents has never been easier."</p><strong style="display:block;margin-top:0.75rem;color:var(--primary);">— Rahul Verma, Patient</strong></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <h2 class="section-title">Latest Health Insights</h2>
+  <p class="section-sub">Evidence-based articles from our medical & AI research team.</p>
+  <div class="grid">
+    <div class="card"><h3>How AI is Reducing ER Wait Times by 40%</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem;">Discover how smart triage prioritizes critical care.</p></div>
+    <div class="card"><h3>5 Signs You Should Book a Preventive Checkup</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem;">Early detection is the key to long-term wellness.</p></div>
+    <div class="card"><h3>Understanding Your Blood Report with AI</h3><p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem;">Turning complex lab numbers into actionable health steps.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-banner">
+    <h2 style="font-size:2rem;margin-bottom:0.75rem;">Ready to Experience Smarter Healthcare?</h2>
+    <p style="margin-bottom:1.5rem;opacity:0.9;">Book an appointment in 30 seconds or chat with our AI Health Assistant now.</p>
+    <a href="#contact" class="btn" style="background:#fff;color:var(--primary);">Book Your Appointment →</a>
+  </div>
+</section>
+
+<!-- CONTACT & APPOINTMENT BOOKING -->
+<section id="contact">
+  <h2 class="section-title">Book an Appointment / Contact Us</h2>
+  <p class="section-sub">Schedule a consultation with our specialists today.</p>
+  <div class="card" style="max-width:750px;margin:0 auto;">
+    <form onsubmit="bookAppointment(event)" style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="form-grid">
+        <div><label>Full Name</label><input type="text" id="appName" placeholder="e.g. Mantu Mehta" required /></div>
+        <div><label>Email Address</label><input type="email" id="appEmail" placeholder="you@example.com" required /></div>
+      </div>
+      <div class="form-grid">
+        <div><label>Department</label>
+          <select id="appDept">
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Dermatology</option>
+            <option>Pediatrics</option>
+          </select>
+        </div>
+        <div><label>Preferred Date</label><input type="date" id="appDate" required /></div>
+      </div>
+      <div><label>Symptoms / Message</label><textarea rows="3" placeholder="Briefly describe your concern..."></textarea></div>
+      <button type="submit" class="btn" style="width:100%;padding:0.85rem;">Confirm Appointment</button>
+      <div id="appStatus" style="display:none;padding:0.75rem;border-radius:8px;background:#dcfce7;color:#166534;font-weight:600;text-align:center;"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 PulseAI Healthcare Inc. All rights reserved. | <a href="pitch-deck.html" style="color:#38bdf8;">View Investor Pitch Deck</a></p>
+</footer>
+
+<script>
+  function sendChat(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const box = document.getElementById('chatMessages');
+    const text = input.value.trim();
+    if (!text) return;
+    box.innerHTML += `<div class="msg user">${text}</div>`;
+    input.value = '';
+    setTimeout(() => {
+      box.innerHTML += `<div class="msg bot">Based on "${text}", I recommend staying hydrated and booking a General Medicine consultation if symptoms persist over 24 hours.</div>`;
+      box.scrollTop = box.scrollHeight;
+    }, 500);
+  }
+  function bookAppointment(e) {
+    e.preventDefault();
+    const name = document.getElementById('appName').value;
+    const dept = document.getElementById('appDept').value;
+    const date = document.getElementById('appDate').value;
+    const status = document.getElementById('appStatus');
+    status.style.display = 'block';
+    status.textContent = `✅ Appointment confirmed for ${name} (${dept}) on ${date}!`;
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
